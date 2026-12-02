@@ -20,10 +20,11 @@ end
 checks = {
   'inline formatting and plain-text fallback alt survive the post conversion' => lambda do
     html = render_gallery(site, converter, '**Bold**, *italic*, `HND-01`, [link](/about/)')
-    ['<strong>Bold</strong>', '<em>italic</em>', '<code>HND-01</code>',
+    ['<strong>Bold</strong>', '<em>italic</em>',
      '<a href="/about/">link</a>', 'alt="Bold, italic, HND-01, link"'].each do |expected|
       assert(html.include?(expected), "Missing #{expected}")
     end
+    assert(html.match?(%r{<code\b[^>]*>HND-01</code>}), 'Missing code-formatted HND-01')
   end,
   'multiple paragraphs remain inside a balanced caption' => lambda do
     html = render_gallery(site, converter, "First paragraph.\n\nSecond **paragraph**.")
