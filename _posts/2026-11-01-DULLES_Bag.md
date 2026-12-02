@@ -260,6 +260,10 @@ Leather Craft Pattern also has some nicely finished feet.
 > 2026/11/05: Ordered from from LCP and gold plated variant from Taibao.
 
 
+## Frame
+
+- [`63876462` @ Rona](https://www.rona.ca/en/product/hillman-4-ft-x-3-4-in-plated-steel-metal-flat-bar-11089-63876462)
+  - 3/4" x 7/64"
 
 
 ### etc
@@ -471,3 +475,81 @@ Assembly notes
 ## Frame
 
 `FRAME-01` (Frame leather wrap): 2 pieces, 0.8mm thick. &lt;&lt;68cm long&gt;&gt;
+
+
+
+
+# Prototype
+
+Raw notes to figure out how to operatinalize build order - inform checklist/ assembly tracking
+
+- This is with the Horween 1.5mm? 
+- Salpa/ interfacing will be used to make up thickness
+
+## Prep
+
+### Split to 0.60mm thickness
+
+- Handle cover
+- Handle bridge cover pieces
+- Divider trim pieces
+- ???
+
+### Split to ??? thickness
+
+- Flap
+- Pull tag
+- Zipper trim
+
+### Rough cut
+
+- major pattern pieces, what are they
+
+## Assemblies
+
+### Handle
+
+1. Cut inner core pieces, sand, glue, shape
+2. Adhere to interface piece with solvent based adhesive
+3. Skive and prep arch bridge cover piece, adhere with solvent based adhesive
+4. Adhere the handle welt piece w/ solvent based contact ahesive
+5. Final sand handle core assembly, sew through taper ends
+6. Cut, sew, prepare seam on handle cover, prestretch inner curve
+7. Solvent based contact adhesive for cover to handle core assembly
+8. Refine edge to welt - crease, heat, etc
+9. Prick and stitch
+10. Trim excess welt
+11. Edge finishing
+
+### Dividers
+
+Prepare trim pieces
+
+- Mark and cut
+- Fold edges 'fold-to-ruler'
+- Refind fold, press
+- Pre-punch through
+
+Prepare divider/accordian core
+
+- Mark and cut
+- U groove the folds
+- Adhere lining with water based contact ashesive, thin layer, extra care to keep it clean (over cut the lining)
+- Glue, trim to size with rotary cutter
+
+Trim assembly
+
+- Mark, adhere with two-sided tape, index with ruler. Hypercare this step
+- Sew with awl
+
+Accordian to divider
+
+- Use weak painter tape where necessary for visiblity
+- Pre-punch divider and mark registration marks
+- Pre-punch accordian and mark registration marks
+- Sew verticals first
+- Pin together accordian pleats
+- Sew accordian to divider
+
+
+
