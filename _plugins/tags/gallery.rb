@@ -70,8 +70,7 @@ module Jekyll
     def render_caption(caption, context)
       site = context.registers.fetch(:site)
       converter = site.find_converter_instance(Jekyll::Converters::Markdown)
-      html = converter.convert(caption).strip
-      html.sub(/\A<p>/, '').sub(%r{</p>\z}, '')
+      converter.convert(caption).strip
     end
 
     def strip_markup(value)

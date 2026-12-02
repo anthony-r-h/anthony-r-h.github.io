@@ -111,6 +111,19 @@
     text-align: center;
     font-size: rem(17px);
     line-height: 1.45;
+
+    p {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+    }
+
+    p + p {
+      margin-top: 0.75em;
+    }
   }
 
   .post-gallery--enhanced .post-gallery__item.is-active {
@@ -359,7 +372,8 @@
 
   // Inline code denoted by `abc`; direct-child selectors exclude fenced blocks.
   p > code,
-  li > code {
+  li > code,
+  .post-gallery__caption > code {
     font-size: rem(15px);
     background: var(--site-surface-strong, #282a36);
     color: var(--home-ink, #fff);
@@ -430,6 +444,55 @@
       scroll-margin-top: var(--post-section-scroll-margin-desktop, 130px);
     }
   }
+  .post-section-toggle {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4em;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &::after {
+      content: '';
+      flex: 0 0 auto;
+      width: 0.22em;
+      height: 0.22em;
+      border-right: 0.055em solid currentColor;
+      border-bottom: 0.055em solid currentColor;
+      transform: translateY(-0.15em) rotate(-45deg);
+    }
+
+    &[aria-expanded="true"]::after {
+      transform: translateY(-0.2em) rotate(45deg);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--home-accent, #{$themeColor});
+      outline-offset: 5px;
+    }
+  }
+
+  .post-section-label {
+    min-width: 0;
+  }
+
+  @media print {
+    .post-section-body[hidden] {
+      display: block !important;
+    }
+
+    .post-section-toggle::after {
+      display: none;
+    }
+  }
+
   h1 {
     font-size: rem(32px);
     font-size: var(--post-section-title-size-mobile, 32px);
@@ -673,7 +736,8 @@
 
 html[data-home-theme="apricot-mesh"] .post-content {
   p code,
-  li code {
+  li code,
+  .post-gallery__caption > code {
     background: var(--site-code-surface);
     color: var(--site-code-ink);
   }

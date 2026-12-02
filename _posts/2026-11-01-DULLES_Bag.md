@@ -31,6 +31,7 @@ The Dulles name comes from John Foster Dulles, who visited Japan in 1951 to nego
 </figure>
 
 # References
+{:.collapsed}
 
 ## LCP
 
@@ -160,6 +161,7 @@ Miscellaneous collection.
 {% endgallery %}
 
 # Hardware
+{:.collapsed}
 
 The visual identity of the bag: briefcase handle, lock, top frame and darted gussets means we can't use conventional off-the-shelf hardware. 
 
@@ -274,29 +276,28 @@ page 82 handle
 
 {% gallery %}
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/HND-01.png"
-  alt: ""
-  caption: "Per side"
+  alt: "HND-01 - Handle - stiffener, 2 pieces, 9mm thick"
+  caption: "`HND-01` (Handle - stiffener): 2 pieces, 9mm thick. Per side"
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/HND-02.png"
-  alt: ""
-  caption: ""
+  alt: "HND-02 - Handle - interface, 1 piece, 2mm thick"
+  caption: "`HND-02` (Handle - interface): 1 piece, 2mm thick"
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/HND-03.png"
-  alt: ""
-  caption: ""
+  alt: "HND-03 - Handle - support, 1 piece, 3mm thick"
+  caption: "`HND-03` (Handle - support): 1 piece, 3mm thick"
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/HND-04.png"
-  alt: ""
-  caption: "Butt join bottom seam. Ensure stretch direction."
+  alt: "HND-04 - Handle - leather wrap, 2 pieces, 0.8mm thick"
+  caption: "`HND-04` (Handle - leather wrap): 2 pieces, 0.8mm thick. Butt join bottom seam. Ensure stretch direction."
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/HND-05.png"
-  alt: ""
-  caption: "Skive join and interface seam"
+  alt: "HND-05 - Handle - bridge trim, 2 pieces, 0.5mm thick"
+  caption: "`HND-05` (Handle - bridge trim): 2 pieces, 0.5mm thick. Skive join and interface seam"
 {% endgallery %}
 
-| Item | Details |
-| --- | --- |
-| `HND-01` | Handle - stiffener, 9mm, Qty 2<br>Per side |
-| `HND-02` | Handle - interface, 2mm, Qty 1 |
-| `HND-03` | Handle - support, 3mm, Qty 1 |
-| `HND-04` | Handle - leather wrap, 0.8mm, Qty 2<br>Butt join bottom seam. Ensure stretch direction. |
-| `HND-05` | Handle - bridge trim, 0.5mm, Qty 2<br>Skive join and interface seam |
+
+
+
+
+
+
 
 - Use solvent based adhesive to tack `HND-01` to `HND-02`
 - `HND-02` updated: 0.5mm Salpa with polyester reinforcement tape on both sides
@@ -305,13 +306,21 @@ page 82 handle
   - Ensure stretch direction
   - Clumping in the adhesive will show through. If using solvent adhesive, sufficiently thin the glue first
   - Allow addequate dry time before attaching, so that the surface is *less* sticky
+  - Butt seam - fold edge over stitches and flatten, add reief cuts around inner curve (pg 92, 93)
   - When attaching, prestretch the inner curvature then attach in order: center line, inner curve, alignment with `HND-03`
+  - " Wrap the covering around the outside of the grip only after the inner alignment is secure." pg 95
   - Progressively work the leather around the assembly
   - Strech where needed, do not over stretch
   - Strech minimally towards `HND-03` otherwise it will be hard to form clean edge
   - Possible refinements: single piece, without center seam, and thicker, 1.2mm
-  
-  
+- Dye `HND-05`, there is significant bending and stretch which will crack edge paint
+- Skive `HND-05` to zero
+- `HND-05` covers up to the taper of `HND-01`
+- Glue-on-curve, for smooth surface for arch bridge, `HND-02` should hold shape bent.  Skive to zero.
+- Handle assembly without the wrap - stitch through the taper of `HND-01` (use awl)
+- Pricking
+  - Book reference: prick both sides separately, angles ironed towards the core- finish with awl.  gets tighter stitch around the core
+  - Attempt 1: perpendicular, and awl through - worked OK, no real issues.  
   
 
 
@@ -323,44 +332,32 @@ Total thickness is 3.5mm, made up of exterior leather, and if any: liner, stiffe
 
 {% gallery %}
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/FP-01.png"
-  alt: ""
-  caption: "Lined, Skive 10mm. Liner cut-to-size, glue edges only"
+  alt: "FP-01 - Front panel - leather, 1 piece, 3mm thick"
+  caption: "`FP-01` (Front panel - leather): 1 piece, 3mm thick. Lined, Skive 10mm. Liner cut-to-size, glue edges only<br>`FP-02` (Front panel - stiffener): 1 piece, 0.5mm thick. Skive 5mm"
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/FP-04.png"
-  alt: ""
-  caption: "Lined"
+  alt: "FP-04 - Front panel pull tab - leather, 1 piece, 1.5mm thick"
+  caption: "`FP-04` (Front panel pull tab - leather): 1 piece, 1.5mm thick. Lined"
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/FP-05.png"
-  alt: ""
-  caption: ""
+  alt: "FP-05 - Front panel pull tab - stiffener, 1 piece, 1mm thick"
+  caption: "`FP-05` (Front panel pull tab - stiffener): 1 piece, 1mm thick"
 {% endgallery %}
 
-| Item | Details |
-| --- | --- |
-| `FP-01` | Front panel - leather, 3mm, Qty 1<br>Lined, Skive 10mm. Liner cut-to-size, glue edges only |
-| `FP-02` | Front panel - stiffener, 0.5mm, Qty 1<br>Skive 5mm |
-| `FP-04` | Front panel pull tab - leather, 1.5mm, Qty 1<br>Lined |
-| `FP-05` | Front panel pull tab - stiffener, 1mm, Qty 1 |
 
 ### Back panel
 
 {% gallery %}
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/BP-01.png"
-  alt: ""
-  caption: "Lined, Skive 10mm. Liner cut-to-size, glue edges only"
+  alt: "BP-01 - Back panel, 1 piece, 3mm thick"
+  caption: "`BP-01` (Back panel): 1 piece, 3mm thick. Lined, Skive 10mm. Liner cut-to-size, glue edges only<br>`BP-02` (Back panel - stiffener): 1 piece, 0.5mm thick. Skive 5mm"
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/BP-04.png"
-  alt: ""
-  caption: "Lined, Skive 5mm"
+  alt: "BP-04 - Back panel flap - leather, 1 piece, 1.5mm thick"
+  caption: "`BP-04` (Back panel flap - leather): 1 piece, 1.5mm thick. Lined, Skive 5mm"
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/BP-05.png"
-  alt: ""
-  caption: ""
+  alt: "BP-05 - Back panel flap - stiffener, 1 piece, 1mm thick"
+  caption: "`BP-05` (Back panel flap - stiffener): 1 piece, 1mm thick"
 {% endgallery %}
 
 
-| Item | Details |
-| --- | --- |
-| `BP-01` | Back panel, 3mm, Qty 1<br>Lined, Skive 10mm. Liner cut-to-size, glue edges only |
-| `BP-02` | Back panel - stiffener, 0.5mm, Qty 1<br>Skive 5mm |
-| `BP-04` | Back panel flap - leather, 1.5mm, Qty 1<br>Lined, Skive 5mm |
-| `BP-05` | Back panel flap - stiffener, 1mm, Qty 1 |
 
 ## Bottom panel
 
@@ -368,14 +365,10 @@ Bottom: no stiffener, total thickness with lining is 2mm
 
 {% gallery %}
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/BOT-01.png"
-  alt: ""
-  caption: "Skive 10mm"
+  alt: "BOT-01 - Bottom panel, 1 piece, 1.5mm thick"
+  caption: "`BOT-01` (Bottom panel): 1 piece, 1.5mm thick. Skive 10mm<br>`BOT-03` (Bottom panel - lining): 1 piece, 0.5mm thick. Cut-to-size, glue edges only"
 {% endgallery %}
 
-| Item | Details |
-| --- | --- |
-| `BOT-01` | Bottom panel, 1.5mm, Qty 1<br>Skive 10mm |
-| `BOT-03` | Bottom panel - lining, 0.5mm, Qty 1<br>Cut-to-size, glue edges only |
 
 
 ## Gusset
@@ -384,25 +377,19 @@ Gusset: no stiffener, total thickness with lining is 2mm
 
 {% gallery %}
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/LG-01.png"
-  alt: ""
-  caption: "Skive 10mm"
+  alt: "LG-01 - Left gusset - leather, 1 piece, 1.5mm thick"
+  caption: "`LG-01` (Left gusset - leather): 1 piece, 1.5mm thick. Skive 10mm"
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/LG-02.png"
-  alt: ""
-  caption: "Skive 10mm. Liner cut-to-size, glue edges only"
+  alt: "LG-02 - Left gusset - lining, 1 piece, 0.5mm thick"
+  caption: "`LG-02` (Left gusset - lining): 1 piece, 0.5mm thick. Skive 10mm. Liner cut-to-size, glue edges only"
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/RG-01.png"
-  alt: ""
-  caption: "Skive 10mm"
+  alt: "RG-01 - Right gusset - leather, 1 piece, 1.5mm thick"
+  caption: "`RG-01` (Right gusset - leather): 1 piece, 1.5mm thick. Skive 10mm"
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/RG-02.png"
-  alt: ""
-  caption: "Skive 10mm. Liner cut-to-size, glue edges only"
+  alt: "RG-02 - Right gusset - lining, 1 piece, 0.5mm thick"
+  caption: "`RG-02` (Right gusset - lining): 1 piece, 0.5mm thick. Skive 10mm. Liner cut-to-size, glue edges only"
 {% endgallery %}
 
-| Item | Details |
-| --- | --- |
-| `LG-01` | Left gusset - leather, 1.5mm, Qty 1<br>Skive 10mm |
-| `LG-02` | Left gusset - lining, 0.5mm, Qty 1<br>Skive 10mm. Liner cut-to-size, glue edges only |
-| `RG-01` | Right gusset - leather, 1.5mm, Qty 1<br>Skive 10mm |
-| `RG-02` | Right gusset - lining, 0.5mm, Qty 1<br>Skive 10mm. Liner cut-to-size, glue edges only |
 
 
 
@@ -418,68 +405,69 @@ Gusset: no stiffener, total thickness with lining is 2mm
 
 {% gallery %}
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/BASE-01.png"
-  alt: ""
-  caption: ""
+  alt: "BASE-01 - Interior base - board, 2 pieces, 1mm thick"
+  caption: "`BASE-01` (Interior base - board): 2 pieces, 1mm thick<br>`BASE-02` (Interior base - leather wrap): 2 pieces, 0.5mm thick<br>`BASE-03` (Interior base - pull tab): 2 pieces, 2mm thick"
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/ZP-01.png"
-  alt: ""
-  caption: "#3 zipper"
+  alt: "ZP-01 - Zipper trim, 1 piece, 1mm thick"
+  caption: "`ZP-01` (Zipper trim): 1 piece, 1mm thick. #3 zipper"
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/ZP-02.png"
-  alt: ""
-  caption: "Interior pocket"
+  alt: "ZP-02 - Interior zip pocket, 1 piece, 1mm thick"
+  caption: "`ZP-02` (Interior zip pocket): 1 piece, 1mm thick. Interior pocket"
 {% endgallery %}
 
-| Item | Details |
-| --- | --- |
-| `BASE-01` | Interior base - board, 1mm, Qty 2 |
-| `BASE-02` | Interior base - leather wrap, 0.5mm, Qty 2 |
-| `BASE-03` | Interior base - pull tab, 2mm, Qty 2 |
-| `ZP-01` | Zipper trim, 1mm, Qty 1<br>#3 zipper |
-| `ZP-02` | Interior zip pocket, 1mm, Qty 1<br>Interior pocket |
 
 ## Divider
 
 {% gallery %}
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/PART-01.png"
-  alt: ""
+  alt: "PART-01 - Partition - leather, 2 pieces"
+  caption: "`PART-01` (Partition - leather): 2 pieces. Salpa 0.5mm, lined - folded edge on bottom"
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/PART-02.png"
-  alt: ""
-  caption: "Actually 3cm wide.  Folded edge on both sides"
+  alt: "PART-02 - Partition - top trim, 2 pieces, 0.5mm thick"
+  caption: "`PART-02` (Partition - top trim): 2 pieces, 0.5mm thick. Actually 3cm wide. Folded edge on both sides"
 - image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/PART-03.png"
-  alt: ""
-  caption: "Salpa 0.5mm, lined - folded edge on bottom"
-- image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/PART-04.png"
-  alt: ""
-  caption: "Actually 3cm wide.  Folded edge on one side. Other side, cut"
+  alt: "PART-03 - Accordian pannel, 1 piece, 0.5mm thick"
+  caption: "`PART-03` (Accordian pannel): 1 piece, 0.5mm thick. Salpa, bend lines w/ v-groves"
 {% endgallery %}
 
+- Construction is Luigi Carnevali micro suede lining wrapped around 0.5mm Salpa
+- Bottom edge is wrapped, top edge has partition trim leather cover
 
-| Item | Details |
-| --- | --- |
-| `PART-01` | Partition - leather, Qty 2<br>Salpa 0.5mm, lined - folded edge on bottom |
-| `PART-02` | Partition - top trim, 0.5mm, Qty 2<br>Actually 3cm wide. Folded edge on both sides |
-| `PART-03` | Accordian pannel, 0.5mm, Qty 1<br>Salpa, bend lines w/ v-groves |
-| `PART-04` | Accordian - top trim, 0.5mm, Qty 1<br>Actually 3cm wide. Folded edge on one side. Other side, cut |
+Assembly notes
 
-- Divider assembly is 0.5mm Salpa covered with Luigi Carnevali micro suede lining 
-- Notes for the lining material
-  - Stretchy, so cut-to-size after gluing
-  - Shows glue stains and clumps easily
-  - 3M Super77 spray adhesive works great here
-- Wrap lining around the bottom edge of `PART-01`, `PART-03` so that the top edge is exposed
-- Trim pieces `PART-02`, `PART-04` require a lot of care
-  - The cut being square, centerline and the folded edge directly impact how the trim sits on the panel
-  - Which therefore impacts the stitch line
-  - Ideas:
-    - Apply masking tape to flesh side and clamp the piece down to mitigate warp when cutting
-    - Apply heat to define the folds
-    - Harder to execute with a double folded edge, would be easier with a single folded edge
-    - A thinner trim would be less durable
-  - Mark the alignment position of the trim pieces to the panel. That datum ensures the alignment in both edges of the trim and that the stitch line will be symetric. Prepunching and/or X-stitch is too complicated here.
+- The seude lining is delicate
+  - Stretchy: so cut after gluing with a rotary cutter.
+  - Thin: shows clumps easily. 3M Super77 is appealing, but doesn't have enough adhesion for the later assembly steps causing layers to slip.
+  - Stains: shows glue stains easily, and can not be removed.
+  - Markings: Verify UV reactive marking pen actually gets erased. **Pricking iron holes disappear in the material!**
+- Alignment of trim pieces `PART-02` is critical
+  - Split long piece to 0.6mm
+  - Clamp 3cm wide ruler to the leather, and cut around the ruler. Clamping it provides enough stability so that it doesn't stretch when cut
+  - Carefully mark and fold turned edges, work the edges gradually
+  - Use 2 sided tape for assembly
+  - Ensure alignment with `PART-01`, and mark prick line from the top edge, not the bottom edge
+- Accordian and divider assembly
+  - Back-side stitch doesn't have to be visible, but I chose to do it this way intentionally
+  - Where the accordian folds in `PART-02` are connected to `PART-01` has 12 layers of leather
+  - Pre-picking the pannels is the only solution
+    - TODO: verify hole count
+    - Masking tapes helps with the visibility, but doesn't seem to be easily removable.  Heat doesn't help. Mayb weaker tape?
+    - Clamp and punch seems to work well
+    - Mark reference holes (A, B, C) and alignment indicators as registration marks
+    - Pin together at those reference holes for assembly
+- Trim: fold, pre-punch then assemble with the divider
+- Bottom stithces are: 14+44+7+(10*5)+14
+
+
+{% gallery %}
+- image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/PART-03-A.png"
+  alt: "PART-03 - A detail with adjacent seams"
+  caption: "`PART-03` (A detail): with adjacent seams for context"
+- image: "/files/Pattern Index/ACC-176 (Dulles)/Pat/PART-01-A.png"
+  alt: "PART-01 - A detail with adjacent seams"
+  caption: "`PART-01` (A detail): with adjacent seams for context"
+{% endgallery %}
 
 ## Frame
 
-| Item | Details |
-| --- | --- |
-| `FRAME-01` | Frame leather wrap, 0.8mm, Qty 2<br>&lt;&lt;68cm long; |
-
-
+`FRAME-01` (Frame leather wrap): 2 pieces, 0.8mm thick. &lt;&lt;68cm long&gt;&gt;

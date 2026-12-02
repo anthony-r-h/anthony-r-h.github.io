@@ -234,6 +234,27 @@ toc_title: Contents # optional
 - The post layout renders the full ToC via `_includes/toc.html` when `toc: true`.
 - Limit a post's ToC depth with `toc: true -2` for headings through H2, `toc: true -3` for headings through H3, and so on through H6.
 
+Collapsible sections in posts:
+
+```markdown
+# Hardware
+{:.collapsed}
+
+Section content, including any lower-level headings.
+
+# Assembly
+{:.collapsible}
+
+This section starts expanded.
+```
+
+- Put `{:.collapsed}` immediately below a heading to start it closed, or `{:.collapsible}` to start it open.
+- The section ends at the next heading of the same or higher level, or the end of the post. No closing tag is needed.
+- The heading remains visible and toggles its content with a click, Enter, or Space. Nested marked headings keep their own state.
+- ToC links and direct links open the sections containing their target. Print and no-JavaScript views show all content.
+- Headings containing links or other interactive elements stay expanded, to preserve those controls.
+- Browser regression checks: build the site, then run `playwright-cli run-code --filename _tests/section_collapse_test.js` in an open Playwright CLI session.
+
 Math in posts:
 
 ```yaml

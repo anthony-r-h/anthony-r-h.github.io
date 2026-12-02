@@ -1,7 +1,7 @@
 .highlight,
-.post-content > pre,
-.post-content > ol > li > pre,
-.post-content > ul > li > pre {
+:is(.post-content, .post-body, .post-section-body) > pre,
+:is(.post-content, .post-body, .post-section-body) > ol > li > pre,
+:is(.post-content, .post-body, .post-section-body) > ul > li > pre {
   @include center(var(--post-content-max-width, 1080px));
   box-sizing: border-box;
   background: var(--site-code-surface, #282a36);
@@ -61,10 +61,10 @@
 }
 
 // Keep fenced blocks in top-level lists aligned with other post code blocks.
-.post-content > ol > li > .highlighter-rouge > .highlight,
-.post-content > ul > li > .highlighter-rouge > .highlight,
-.post-content > ol > li > pre,
-.post-content > ul > li > pre {
+:is(.post-content, .post-body, .post-section-body) > ol > li > .highlighter-rouge > .highlight,
+:is(.post-content, .post-body, .post-section-body) > ul > li > .highlighter-rouge > .highlight,
+:is(.post-content, .post-body, .post-section-body) > ol > li > pre,
+:is(.post-content, .post-body, .post-section-body) > ul > li > pre {
   width: calc(100% + var(--post-list-indent, 2rem) - var(--post-content-padding-mobile, 20px));
   margin-left: calc(var(--post-content-padding-mobile, 20px) - var(--post-list-indent, 2rem));
 

@@ -125,7 +125,9 @@
 
                 {% include toc.html %}
 
-                {{ content }}
+                <div class="post-body">
+                    {{ content }}
+                </div>
 
                 {% if has_csv_tables %}
                     <div class="post-csv-tables" id="post-csv-tables">

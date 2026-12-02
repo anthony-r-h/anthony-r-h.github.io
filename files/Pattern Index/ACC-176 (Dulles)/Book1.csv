@@ -24,8 +24,8 @@ id,Description,Item,Count,Thickness,Notes,Group
 23,Front panel pull tab - stiffener,FP-05,1,1mm,,Front panel 
 24,Back panel flap - leather,BP-04,1,1.5mm,"Lined, Skive 5mm",Back panel
 25,Back panel flap - stiffener,BP-05,1,1mm,,Back panel
-26,Back,,,,Back,Notes
-27,Front,,,,Front,Notes
+26,Back,,,,U-Back,Notes
+27,Front,,,,U-Front,Notes
 28,Bend,,,,GLUE BEND ON CURVE,Notes
 29,Zipper trim,ZP-01,1,1mm,#3 zipper,Interior
 30,Interior zip pocket,ZP-02,1,1mm,Interior pocket,Interior

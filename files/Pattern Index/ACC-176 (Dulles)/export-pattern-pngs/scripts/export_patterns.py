@@ -19,6 +19,11 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 BACKGROUND = "#050015"
 WIDTH, HEIGHT, DPI = 1080, 1350, 100
+# Local drawing units from each insert's bounds: A plus the adjacent seams.
+DETAILS = {
+    "PART-01": (0, -8, 115, 175),
+    "PART-03": (-10, -12, 100, 130),
+}
 
 
 class PatternFrontend(Frontend):
@@ -32,7 +37,7 @@ class PatternFrontend(Frontend):
             properties.color = "#ffffff"
 
 
-def render(dxf, output, names):
+def render(dxf, output, names, details=False):
     doc = ezdxf.readfile(dxf)
     inserts = {}
     for entity in doc.modelspace().query("INSERT"):
@@ -44,14 +49,24 @@ def render(dxf, output, names):
     config = Configuration(background_policy=BackgroundPolicy.CUSTOM,
                            custom_bg_color=BACKGROUND, min_lineweight=0,
                            lineweight_scaling=1)
-    for name in names:
+    views = [(name, name, None) for name in names]
+    if details:
+        views.extend((name, f"{name}-A", window)
+                     for name, window in DETAILS.items() if name in names)
+    for name, filename, window in views:
         entity = inserts[name][0]
         bounds = bbox.extents([entity])
         if not bounds.has_data:
             raise ValueError(f"No geometry for {name}")
-        cx, cy = bounds.center.x, bounds.center.y
-        scale = max(bounds.size.x / (WIDTH * 0.85),
-                    bounds.size.y / (HEIGHT * 0.85))
+        if window is None:
+            cx, cy = bounds.center.x, bounds.center.y
+            scale = max(bounds.size.x / (WIDTH * 0.85),
+                        bounds.size.y / (HEIGHT * 0.85))
+        else:
+            left, bottom, right, top = window
+            cx = bounds.extmin.x + (left + right) / 2
+            cy = bounds.extmin.y + (bottom + top) / 2
+            scale = max((right - left) / WIDTH, (top - bottom) / HEIGHT)
         fig = plt.figure(figsize=(WIDTH / DPI, HEIGHT / DPI), dpi=DPI,
                          facecolor=BACKGROUND)
         ax = fig.add_axes([0, 0, 1, 1])
@@ -66,7 +81,7 @@ def render(dxf, output, names):
         ax.set_xlim(cx - WIDTH * scale / 2, cx + WIDTH * scale / 2)
         ax.set_ylim(cy - HEIGHT * scale / 2, cy + HEIGHT * scale / 2)
         ax.set_aspect("equal", adjustable="box")
-        target = output / f"{name}.png"
+        target = output / f"{filename}.png"
         fig.savefig(target, dpi=DPI, facecolor=BACKGROUND)
         plt.close(fig)
         with Image.open(target) as image:
@@ -81,11 +96,13 @@ def main():
     parser.add_argument("--source", type=Path, default=ROOT / "Redraw.dwg")
     parser.add_argument("--output", type=Path, default=ROOT / "Pat")
     parser.add_argument("--dxf", type=Path, help="Use an already converted local DXF")
+    parser.add_argument("--details", action="store_true", help="Also render PART-01/PART-03 A close-ups")
     parser.add_argument("--blocks", nargs="+", help="Default: existing Pat PNG names")
     parser.add_argument("--converter", type=Path, default=Path(
         "C:/Program Files/Autodesk/AutoCAD 2022/accoreconsole.exe"))
     args = parser.parse_args()
-    names = args.blocks or sorted(p.stem for p in (ROOT / "Pat").glob("*.png"))
+    names = args.blocks or sorted(p.stem for p in (ROOT / "Pat").glob("*.png")
+                                   if p.stem != "PART-04" and not p.stem.endswith("-A"))
     if not names or any(Path(n).name != n or "/" in n or "\\" in n for n in names):
         raise ValueError("Block names must be nonempty, plain filenames")
     before = hashlib.sha256(args.source.read_bytes()).hexdigest()
@@ -106,13 +123,13 @@ def main():
                 raise RuntimeError(result.stdout.decode("utf-16-le", errors="replace"))
         # Stage the complete batch before replacing any published PNGs.
         staged = scratch / "png"
-        render(dxf, staged, names)
+        render(dxf, staged, names, details=args.details)
         if hashlib.sha256(args.source.read_bytes()).hexdigest() != before:
             raise RuntimeError("Source DWG changed during export")
         args.output.mkdir(parents=True, exist_ok=True)
-        for name in names:
-            shutil.copy2(staged / f"{name}.png", args.output / f"{name}.png")
-    print(f"Validated {len(names)} PNGs at {WIDTH}x{HEIGHT}; source DWG unchanged.")
+        for target in staged.glob("*.png"):
+            shutil.copy2(target, args.output / target.name)
+    print(f"Validated {len(names) + (sum(n in DETAILS for n in names) if args.details else 0)} PNGs at {WIDTH}x{HEIGHT}; source DWG unchanged.")
 
 
 if __name__ == "__main__":
