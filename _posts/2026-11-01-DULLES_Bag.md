@@ -270,7 +270,7 @@ page 179 - hardwrae
 
 page 82 handle
 
-# Beta testing and assembly notes
+# Pattern Testing And Development
 
 ## Handle
 

@@ -505,15 +505,20 @@
 
   .post-section-more {
     margin: 0;
-    padding: 0.35em 0.65em;
-    min-height: 30px;
+    padding: 0.25em 0.65em;
+    align-items: center;
+    justify-content: center;
     border: 1px solid currentColor;
     border-radius: 4px;
     @include mainFont(400);
-    font-size: rem(13px);
+    font-size: var(--post-font-size-mobile, 17px);
     line-height: 1.5;
     font-weight: 400;
     gap: 0.5em;
+
+    @include media(">=sm") {
+      font-size: var(--post-font-size-desktop, 20px);
+    }
 
     &:hover {
       background: rgba(255, 255, 255, 0.12);
@@ -523,6 +528,11 @@
       width: 0.4em;
       height: 0.4em;
       border-width: 0.1em;
+      transform: translateY(-0.1em) rotate(45deg);
+    }
+
+    &[aria-expanded="true"]::after {
+      transform: translateY(0.1em) rotate(225deg);
     }
 
     &[hidden] { display: none; }

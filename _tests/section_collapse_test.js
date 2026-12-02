@@ -105,6 +105,29 @@ async page => {
       assert(Math.abs(metrics.controlLeft - metrics.textLeft) < 1, 'Expand control is outside text column at ' + width);
       assert(metrics.headingLeft === metrics.referenceLeft && !metrics.overflow,
         'Heading alignment or overflow changed at ' + width);
+      for (const expanded of [true, false]) {
+        const control = page.locator('#hardware + .post-section-body + .post-section-controls button');
+        if (await control.getAttribute('aria-expanded') !== String(expanded)) await control.click();
+        await page.evaluate(() => document.fonts.ready);
+        const alignment = await control.evaluate(button => {
+          const style = getComputedStyle(button);
+          const box = button.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(button);
+          const text = range.getBoundingClientRect();
+          return {
+            font: style.fontSize,
+            paragraphFont: getComputedStyle(document.querySelector('#hardware-text')).fontSize,
+            offset: Math.abs((text.top + text.bottom - box.top - box.bottom) / 2),
+            centered: style.alignItems === 'center',
+            paddingEqual: style.paddingTop === style.paddingBottom
+          };
+        });
+        assert(alignment.font === alignment.paragraphFont,
+          'Section control does not match paragraph text at ' + width);
+        assert(alignment.centered && alignment.paddingEqual && alignment.offset <= 1,
+          'Section control label is not vertically centered at ' + width);
+      }
     }
 
     const noScript = await page.context().browser().newContext({ javaScriptEnabled: false });
