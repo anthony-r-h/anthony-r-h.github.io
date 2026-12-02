@@ -11,9 +11,20 @@
       var style = window.getComputedStyle(paragraph || section.content);
       var lineHeight = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.5;
       var previewHeight = lineHeight * 5;
-      section.content.style.setProperty('--section-preview-height', previewHeight + 'px');
       var short = section.content.scrollHeight <= previewHeight + 1;
       var expanded = short || section.expanded;
+      // Do not leave a subsection heading stranded at the preview's bottom edge.
+      var top = section.content.getBoundingClientRect().top;
+      Array.prototype.some.call(section.content.querySelectorAll(headingSelector), function(heading) {
+        var bounds = heading.getBoundingClientRect();
+        var offset = bounds.top - top;
+        if (offset > 0 && offset < previewHeight && bounds.bottom - top + lineHeight > previewHeight) {
+          previewHeight = Math.max(lineHeight, offset - parseFloat(window.getComputedStyle(heading).marginTop));
+          return true;
+        }
+        return false;
+      });
+      section.content.style.setProperty('--section-preview-height', previewHeight + 'px');
       section.content.classList.toggle('is-preview', !expanded);
       section.content.inert = !expanded;
       section.button.disabled = short;
@@ -21,7 +32,7 @@
       section.button.setAttribute('aria-expanded', String(expanded));
       section.control.hidden = short;
       section.control.setAttribute('aria-expanded', String(expanded));
-      section.control.textContent = expanded ? 'Collapse' : 'Expand';
+      section.control.textContent = expanded ? 'Collapse section' : 'Expand section';
     });
   }
 
@@ -48,6 +59,7 @@
     var button = document.createElement('button');
     var label = document.createElement('span');
     var control = document.createElement('button');
+    var controls = document.createElement('div');
     var sibling = heading.nextSibling;
     var next;
 
@@ -80,7 +92,9 @@
     control.type = 'button';
     control.className = 'post-section-more';
     control.setAttribute('aria-controls', content.id);
-    heading.parentNode.insertBefore(control, content.nextSibling);
+    controls.className = 'post-section-controls';
+    controls.appendChild(control);
+    heading.parentNode.insertBefore(controls, content.nextSibling);
     sections.push({ content: content, button: button, control: control,
       expanded: !heading.classList.contains('collapsed') });
     button.addEventListener('click', function() {

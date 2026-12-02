@@ -10,7 +10,7 @@ async page => {
     '<div class="post-body">' +
     '<h1 id="intro">Introduction</h1><p>Ordinary content.</p>' +
     '<h1 id="hardware" class="collapsed">Hardware</h1><p id="hardware-text">Hardware notes.</p>' +
-    '<h2 id="locks" class="collapsed">Locks <em>and clasps</em></h2><p id="lock-text">Lock details.</p>' +
+    '<h2 id="locks" class="collapsed">Locks <em>and clasps</em></h2><p id="lock-text">Lock details. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. More details for the five-line preview. </p>' +
     '<h3 id="sizes">Sizes</h3><p id="size-text">Nested unmarked content.</p>' +
     '<h2 id="feet">Feet</h2><p id="feet-text">Sibling subsection.</p>' +
     '<h1 id="assembly" class="collapsible">Assembly</h1><p id="assembly-text">Assembly notes.</p>' +
@@ -38,7 +38,7 @@ async page => {
     const locks = page.locator('#locks button');
     const assembly = page.locator('#assembly button');
     assert(await hardware.getAttribute('aria-expanded') === 'false', 'Closed default was ignored');
-    assert(!await page.locator('#hardware-text').isVisible(), 'Closed content is visible');
+    assert(await page.locator('#hardware-text').evaluate(el => el.closest('.post-section-body').classList.contains('is-preview')), 'Closed section has no preview');
     assert(await assembly.getAttribute('aria-expanded') === 'true', 'Open default was ignored');
     assert(await page.locator('#assembly-text').isVisible(), 'Open section is hidden');
     assert(await page.locator('#footer').isVisible(), 'Final section swallowed the footer');
@@ -47,15 +47,19 @@ async page => {
     assert(await page.getByRole('heading', { name: 'Hardware', exact: true }).count() === 1,
       'Toggle lost the accessible heading name');
 
-    await hardware.click();
+    assert(await page.locator('#last button').isDisabled(), 'Short section still collapses');
+    const more = page.locator('#hardware + .post-section-body + .post-section-controls button');
+    assert(await more.innerText() === 'Expand section', 'Missing explicit expand label');
+    await more.click();
+    assert(await more.innerText() === 'Collapse section', 'Expanded label did not change');
     assert(await page.locator('#hardware-text').isVisible(), 'Mouse toggle did not open section');
-    assert(!await page.locator('#lock-text').isVisible(), 'Opening parent changed nested default');
+    assert(await page.locator('#lock-text').evaluate(el => el.closest('.post-section-body').classList.contains('is-preview')), 'Opening parent changed nested default');
     assert(await page.locator('#feet-text').isVisible(), 'Nested boundary swallowed sibling subsection');
     await locks.focus();
     await page.keyboard.press('Enter');
     assert(await page.locator('#size-text').isVisible(), 'Nested section excluded lower-level headings');
     await page.keyboard.press('Space');
-    assert(!await page.locator('#lock-text').isVisible(), 'Space did not close section');
+    assert(await page.locator('#lock-text').evaluate(el => el.closest('.post-section-body').classList.contains('is-preview')), 'Space did not close section');
     await hardware.click();
     assert(await page.locator('#assembly-text').isVisible(), 'Parent swallowed next same-level section');
 
@@ -77,7 +81,7 @@ async page => {
     assert(await page.locator('#lock-text').isVisible() && await page.locator('#last-text').isVisible(),
       'Print leaves collapsed content hidden');
     await page.emulateMedia({ media: 'screen' });
-    assert(!await page.locator('#lock-text').isVisible(), 'Printing changed screen state');
+    assert(await page.locator('#lock-text').evaluate(el => el.closest('.post-section-body').classList.contains('is-preview')), 'Printing changed screen state');
 
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
@@ -89,6 +93,8 @@ async page => {
           headingFont: getComputedStyle(heading).fontSize,
           buttonFont: getComputedStyle(button).fontSize,
           referenceFont: getComputedStyle(reference).fontSize,
+          controlLeft: document.querySelector('#hardware + .post-section-body + .post-section-controls button').getBoundingClientRect().left,
+          textLeft: button.getBoundingClientRect().left,
           headingLeft: heading.getBoundingClientRect().left,
           referenceLeft: reference.getBoundingClientRect().left,
           overflow: document.documentElement.scrollWidth > innerWidth
@@ -96,6 +102,7 @@ async page => {
       });
       assert(metrics.headingFont === metrics.buttonFont && metrics.buttonFont === metrics.referenceFont,
         'Toggle lost heading typography at ' + width);
+      assert(Math.abs(metrics.controlLeft - metrics.textLeft) < 1, 'Expand control is outside text column at ' + width);
       assert(metrics.headingLeft === metrics.referenceLeft && !metrics.overflow,
         'Heading alignment or overflow changed at ' + width);
     }

@@ -493,20 +493,31 @@
   .post-section-body {
     display: flow-root;
 
+    > :first-child { margin-top: 0; }
+
     &.is-preview {
       max-height: var(--section-preview-height);
       overflow: hidden;
-      -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
-      mask-image: linear-gradient(to bottom, #000 60%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, #000 20%, rgba(0, 0, 0, 0.55) 60%, transparent);
+      mask-image: linear-gradient(to bottom, #000 20%, rgba(0, 0, 0, 0.55) 60%, transparent);
     }
   }
 
   .post-section-more {
-    margin-top: 0.6em;
-    padding: 0.4em 0;
-    font-size: 0.9em;
-    font-weight: 600;
-    gap: 0.65em;
+    margin: 0;
+    padding: 0.35em 0.65em;
+    min-height: 30px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    @include mainFont(400);
+    font-size: rem(13px);
+    line-height: 1.5;
+    font-weight: 400;
+    gap: 0.5em;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
 
     &::after {
       width: 0.4em;
@@ -515,6 +526,16 @@
     }
 
     &[hidden] { display: none; }
+  }
+
+  .post-section-controls {
+    @include center(var(--post-content-max-width, 1080px));
+    padding: 0 var(--post-content-padding-mobile, 20px);
+    margin-top: 8px;
+
+    @include media(">=sm") {
+      padding: 0 var(--post-content-padding-desktop, 20px);
+    }
   }
 
   @media print {
@@ -526,7 +547,7 @@
     }
 
     .post-section-toggle::after,
-    .post-section-more {
+    .post-section-controls {
       display: none !important;
     }
   }
